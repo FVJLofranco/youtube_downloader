@@ -1,5 +1,5 @@
 import youtubeDl from "youtube-dl-exec";
-import { baseFlags, getFfmpeg, parseYouTubeUrl } from "@/lib/ytdlp";
+import { baseFlags, estimateSizes, getFfmpeg, parseYouTubeUrl } from "@/lib/ytdlp";
 
 
 export async function GET(request: Request) {
@@ -17,6 +17,7 @@ export async function GET(request: Request) {
       thumbnail?: string;
       duration?: number;
       uploader?: string;
+      formats?: Parameters<typeof estimateSizes>[0];
     };
 
     return Response.json({
@@ -24,6 +25,7 @@ export async function GET(request: Request) {
       thumbnail: info.thumbnail ?? null,
       duration: info.duration ?? null,
       uploader: info.uploader ?? null,
+      sizes: estimateSizes(info.formats ?? [], info.duration ?? null, [720, 480, 360]),
       canMerge: getFfmpeg() !== null,
     });
   } catch (err) {
