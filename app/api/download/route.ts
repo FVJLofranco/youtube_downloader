@@ -38,7 +38,9 @@ export async function GET(request: Request) {
     });
 
     const files = await readdir(dir);
-    const file = files.find((f) => f.startsWith("video.") && !f.endsWith(".part"));
+    const file =
+      files.find((f) => f === "video.mp4") ??
+      files.find((f) => /^video\.[^.]+$/.test(f));
     if (!file) throw new Error("No output file produced");
 
     const filePath = path.join(dir, file);

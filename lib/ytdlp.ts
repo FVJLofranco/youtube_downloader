@@ -57,7 +57,8 @@ export function baseFlags() {
 export function formatFor(height: number | null): string {
   const h = height ? `[height<=${height}]` : "";
   if (getFfmpeg()) {
-    return `bv*${h}[ext=mp4]+ba[ext=m4a]/bv*${h}+ba/b${h}`;
+    // Prefer H.264 (avc1) so the MP4 plays everywhere, not just AV1-capable players.
+    return `bv*${h}[vcodec^=avc1]+ba[ext=m4a]/bv*${h}[ext=mp4]+ba[ext=m4a]/bv*${h}+ba/b${h}`;
   }
   return `b${h}[ext=mp4]/b${h}`;
 }

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "YouTube MP4 Downloader",
-  description: "Download YouTube videos as MP4",
+  title: "NICOLE MAH LALABS",
+  description: "EZZ",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
